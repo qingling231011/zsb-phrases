@@ -1,0 +1,99 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.qingling.zsbphrases'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.qingling.zsbphrases"
+        minSdk 24
+        targetSdk 34
+        // APK 版本：跟着 CHANGELOG 的版本号走，v1.0 起步（短语版自己的版本线）。
+        // 每次发新 APK：versionCode +1，versionName 改成新版本号，
+        // 并同步改仓库根目录 version.json 里的 apkVersionCode / apkVersionName。
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    // 固定发布签名：release 包统一用短语版自己的固定钥匙签名（与700词不是同一把），
+    // 每版签名必须一致，应用内更新才能覆盖安装，不报“与现有软件冲突”。
+    // 钥匙与密码只通过环境变量传入（CI 里来自 GitHub Secrets），不进仓库。
+    // 本地没有环境变量时不配签名，assembleDebug 照常能构建。
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("ZSBP_KEYSTORE_PATH")
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv("ZSBP_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ZSBP_KEY_ALIAS")
+                keyPassword System.getenv("ZSBP_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("ZSBP_KEYSTORE_PATH")) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// 构建前先把网页资源组装进 assets/（见 tools/prepare-web-assets.py）。
+// index.html 太大推不进仓库，所以构建时从仓库根目录原文件现组装。
+// v2.25：样式已预编译内嵌进 index.html，不再组装/下载 tailwind.js。
+tasks.register("prepareWebAssets", Exec) {
+    description = "Assemble web assets (index.html, CHANGELOG.md, version.txt) into assets/."
+    def webRoot = file("${rootDir}/../index.html").exists() ? "${rootDir}/.." : "${rootDir}/../repo"
+    inputs.file("${webRoot}/index.html")
+    inputs.file("${webRoot}/CHANGELOG.md")
+    inputs.file("${webRoot}/version.json")
+    inputs.file("${rootDir}/tools/prepare-web-assets.py")
+    outputs.dir("src/main/assets")
+    commandLine "python3", "tools/prepare-web-assets.py"
+    workingDir rootDir
+}
+
+// 构建前先从 app-icon.webp.b64 生成 launcher icon（见 tools/generate-icons.py）。
+// 图标是二进制，push 上不了仓库，所以只存 base64 文本，构建时现解现转。
+tasks.register("generateLauncherIcons", Exec) {
+    description = "Generate launcher icons from app-icon.webp.b64 (space calendar icon)."
+    def iconRoot = file("${rootDir}/../app-icon.webp.b64").exists() ? "${rootDir}/.." : "${rootDir}/../repo"
+    inputs.file("${iconRoot}/app-icon.webp.b64")
+    inputs.file("${rootDir}/tools/generate-icons.py")
+    outputs.dir("src/main/res/mipmap-mdpi")
+    outputs.dir("src/main/res/mipmap-hdpi")
+    outputs.dir("src/main/res/mipmap-xhdpi")
+    outputs.dir("src/main/res/mipmap-xxhdpi")
+    outputs.dir("src/main/res/mipmap-xxxhdpi")
+    outputs.dir("src/main/res/drawable-nodpi")
+    commandLine "python3", "tools/generate-icons.py"
+    workingDir rootDir
+}
+tasks.named("preBuild").configure {
+    dependsOn("prepareWebAssets", "generateLauncherIcons")
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+}
