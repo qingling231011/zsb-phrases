@@ -14,8 +14,8 @@ android {
         // APK 版本：跟着 CHANGELOG 的版本号走，两位递增（1.0、1.1、1.2…，泰英定：三位号手机显示不全）。
         // 每次发新 APK：versionCode +1，versionName 改成新版本号，
         // 并同步改仓库根目录 version.json 里的 apkVersionCode / apkVersionName。
-        versionCode 3
-        versionName "1.1"
+        versionCode 4
+        versionName "1.2"
     }
 
     buildFeatures {

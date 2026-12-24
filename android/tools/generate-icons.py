@@ -4,14 +4,14 @@
 用法：
     python3 tools/generate-icons.py            # 在 android/ 目录下运行，或任意目录（脚本自己找仓库根目录）
 
-来源：30 天日历图标（泰英选定，与700词日历同系：蓝顶栏 + 白页 + 大数字 30，深蓝满幅底，主体居中留边），
+来源：30 天日历图标（泰英选定，与700词日历同系：蓝顶栏 + 白页 + 大数字 30，深蓝满幅底，主体放大撑满圆形（泰英选定预览图左边效果）），
 仓库里以 base64 文本形式存在 app-icon.webp.b64
 （push-files 传不了二进制，所以图标不直接以 .webp/.png 进仓库，构建时现解现转）。
 
 生成物（构建产物，不进仓库，见 android/.gitignore）：
     app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png
     app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_round.png
-    app/src/main/res/drawable-nodpi/ic_launcher_foreground.png   # 自适应图标前景，432x432，日历图居中占约 69%，圆角裁切不切到主体
+    app/src/main/res/drawable-nodpi/ic_launcher_foreground.png   # 自适应图标前景，432x432，日历图整幅铺满，可见圆内白页宽约占圆直径 84%
 自适应图标壳（mipmap-anydpi-v26/ic_launcher.xml）已在仓库里，背景色见 res/values/colors.xml。
 
 依赖：Pillow（pip install pillow），支持 webp 解码。
@@ -33,9 +33,9 @@ RES_DIR = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "res
 
 DENSITIES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 FOREGROUND_SIZE = 432   # 自适应图标前景画布
-FOREGROUND_ART = 324    # 前景图缩到画布 75% 居中：自适应图标只露中心 72/108，
-                        # 日历主体（源图 56% 宽）落在安全圆内，圆形裁切不切主体；
-                        # 图边缘在可见区外，底色接缝看不见
+FOREGROUND_ART = 432    # 前景图整幅铺满：自适应图标只露中心 72/108，
+                        # 日历主体（源图 56% 宽）在可见圆内约占直径 84%，
+                        # 撑满圆形（泰英选定预览图左边效果），蓝栏贴近圆顶
 
 
 def load_icon() -> Image.Image:
@@ -80,7 +80,7 @@ def main() -> int:
         circle_crop(resized).save(d / "ic_launcher_round.png")
         print(f"  mipmap-{density}/ic_launcher.png + ic_launcher_round.png（{size}px）")
 
-    # 自适应图标前景：源图缩到 75% 居中，主体进安全圆
+    # 自适应图标前景：源图整幅铺满，主体撑满可见圆
     fg_dir = RES_DIR / "drawable-nodpi"
     fg_dir.mkdir(parents=True, exist_ok=True)
     fg = Image.new("RGBA", (FOREGROUND_SIZE, FOREGROUND_SIZE), (30, 58, 138, 255))

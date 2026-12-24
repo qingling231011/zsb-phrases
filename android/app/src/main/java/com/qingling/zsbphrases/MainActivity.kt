@@ -522,8 +522,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun currentWebVersion(): String {
-        return getSharedPreferences(PREFS, MODE_PRIVATE)
-            .getString(PREF_WEB_VERSION, null) ?: bundledWebVersion()
+        // 装新版 APK 后内置网页可能比旧热更新记录新：取两者较新者，
+        // 不能让旧 pref 压住新包，装完还提示“有新内容未更新”。
+        val hot = getSharedPreferences(PREFS, MODE_PRIVATE)
+            .getString(PREF_WEB_VERSION, null)
+        val bundled = bundledWebVersion()
+        return if (hot != null && compareVersion(hot, bundled) > 0) hot else bundled
     }
 
     private fun updatedWebFile(): File = File(File(filesDir, "zsbphrases"), "index.html")
@@ -606,6 +610,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadWeb() {
         val updated = updatedWebFile()
+        // 热更新文件不比新包内置网页新时直接清掉、用内置版，
+        // 免得覆盖安装新版后还加载旧网页、反复提示更新。
+        val hotVersion = getSharedPreferences(PREFS, MODE_PRIVATE)
+            .getString(PREF_WEB_VERSION, null)
+        if (updated.exists() &&
+            (hotVersion == null || compareVersion(hotVersion, bundledWebVersion()) <= 0)
+        ) {
+            try { updated.delete() } catch (_: Exception) {}
+            try { previousWebFile().delete() } catch (_: Exception) {}
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                .remove(PREF_WEB_VERSION).remove(PREF_WEB_VERSION_PREV).commit()
+        }
         if (!updated.exists()) {
             webView.loadUrl("file:///android_asset/index.html")
             return
@@ -1178,7 +1194,7 @@ class MainActivity : AppCompatActivity() {
             var version: JSONObject? = null
             for (url in VERSION_JSON_URLS) {
                 try {
-                    val text = fetchText(url) ?: continue
+                    val text = fetchText(url + "?t=" + System.currentTimeMillis()) ?: continue
                     version = JSONObject(text)
                     break
                 } catch (_: Exception) {

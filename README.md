@@ -6,7 +6,7 @@
 >
 > 在线使用：**https://qingling231011.github.io/zsb-phrases/** （点击进入直接用）
 >
-> 安卓 APK：**[Releases 下载 ZSBPhrases.apk](https://github.com/qingling231011/zsb-phrases/releases/download/apk-v1.1/ZSBPhrases.apk)**（Android 7.0 以上，离线内置网页，App 内可检查更新网页与 APK、在线下载/导入离线语音包；进度与网页版共用同一套存档码）
+> 安卓 APK：**[Releases 下载 ZSBPhrases.apk](https://github.com/qingling231011/zsb-phrases/releases/download/apk-v1.2/ZSBPhrases.apk)**（Android 7.0 以上，离线内置网页，App 内可检查更新网页与 APK、在线下载/导入离线语音包；进度与网页版共用同一套存档码）
 >
 > 离线语音包：**[Releases 下载 zsbphrases-voice-pack-v1.zip](https://github.com/qingling231011/zsb-phrases/releases/download/voice-pack-v1/zsbphrases-voice-pack-v1.zip)**（约 87MB；也可以在页面里点「下载资源包」下载后导入，导入后离线也能听美音/英音）
 >

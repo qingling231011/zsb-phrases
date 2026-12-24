@@ -1,9 +1,9 @@
 {
-  "apkDownloadUrl": "https://github.com/qingling231011/zsb-phrases/releases/download/apk-v1.1/ZSBPhrases.apk",
+  "apkDownloadUrl": "https://github.com/qingling231011/zsb-phrases/releases/download/apk-v1.2/ZSBPhrases.apk",
   "apkFileName": "ZSBPhrases.apk",
-  "apkSha256": "e736aa89397e8732ac1b1a8c8ebf1ea1c7c70a0649eb7c9f0b26bedc38850e67",
-  "apkVersionCode": 3,
-  "apkVersionName": "1.1",
+  "apkSha256": "81c0ad94abdcb22f8e39f6c999c1f1deda2ce8171dff79d7477ddee31c0e822b",
+  "apkVersionCode": 4,
+  "apkVersionName": "1.2",
   "changelogUrl": "https://raw.githubusercontent.com/qingling231011/zsb-phrases/main/CHANGELOG.md",
   "releaseNotes": "v1.0：新建专升本短语背诵，照专升本700词网页一模一样，1485个短语分30天、每天49–50个，音标逐词拼读附上，离线语音包 v1（美英双音）已备好。",
   "voicePack": {
@@ -13,6 +13,6 @@
     "version": "1"
   },
   "webDownloadUrl": "https://raw.githubusercontent.com/qingling231011/zsb-phrases/main/index.html",
-  "webSha256": "e6895d9dabab3af7bc111077701a3149736cbfeb5caccc4f9d0938cda8ad44ac",
-  "webVersion": "1.1"
+  "webSha256": "dfef920639e783c2a372150928e382d7e959e428b405fc95640423377fbb0db9",
+  "webVersion": "1.2"
 }
