@@ -72,10 +72,14 @@ def main() -> int:
         icon = icon.crop((left, top, left + side, top + side))
     print(f"图标来源：{B64_PATH}（{icon.size[0]}x{icon.size[1]} {icon.mode}）")
 
+    # legacy/round 图标与自适应可见区同构图：取源图中心 72/108 放大，
+    # 否则 vivo 等取 ic_launcher_round 的桌面上日历小一圈（v1.2 实测）
+    side = icon.size[0]; m = side * 18 // 108
+    zoomed = icon.crop((m, m, side - m, side - m))
     for density, size in DENSITIES.items():
         d = RES_DIR / f"mipmap-{density}"
         d.mkdir(parents=True, exist_ok=True)
-        resized = icon.resize((size, size), Image.LANCZOS)
+        resized = zoomed.resize((size, size), Image.LANCZOS)
         resized.save(d / "ic_launcher.png")
         circle_crop(resized).save(d / "ic_launcher_round.png")
         print(f"  mipmap-{density}/ic_launcher.png + ic_launcher_round.png（{size}px）")
