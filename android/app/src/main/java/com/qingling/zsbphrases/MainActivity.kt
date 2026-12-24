@@ -1026,7 +1026,7 @@ class MainActivity : AppCompatActivity() {
             setLineSpacing(0f, 1.4f)
         })
         content.addView(TextView(this).apply {
-            text = "网页 v${currentWebVersion()} · APK v${BuildConfig.VERSION_NAME}"
+            text = "APK v${BuildConfig.VERSION_NAME} · 网页 v${currentWebVersion()}"
             textSize = 13.5f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(glassBodyColor())

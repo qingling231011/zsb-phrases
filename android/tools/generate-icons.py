@@ -4,7 +4,7 @@
 用法：
     python3 tools/generate-icons.py            # 在 android/ 目录下运行，或任意目录（脚本自己找仓库根目录）
 
-来源：短语版图标 v2（深蓝满幅底 + 白色对话气泡 + 短语行 + 朗读三角，圆形裁切安全），
+来源：30 天日历图标（泰英选定，与700词日历同系：蓝顶栏 + 白页 + 大数字 30，深蓝满幅底，主体居中留边），
 仓库里以 base64 文本形式存在 app-icon.webp.b64
 （push-files 传不了二进制，所以图标不直接以 .webp/.png 进仓库，构建时现解现转）。
 
@@ -33,7 +33,9 @@ RES_DIR = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "res
 
 DENSITIES = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 FOREGROUND_SIZE = 432   # 自适应图标前景画布
-FOREGROUND_ART = 432    # 新图标满幅底图，前景整幅铺满（主体在中心安全区，圆形裁切不切主体）
+FOREGROUND_ART = 324    # 前景图缩到画布 75% 居中：自适应图标只露中心 72/108，
+                        # 日历主体（源图 56% 宽）落在安全圆内，圆形裁切不切主体；
+                        # 图边缘在可见区外，底色接缝看不见
 
 
 def load_icon() -> Image.Image:
@@ -78,7 +80,7 @@ def main() -> int:
         circle_crop(resized).save(d / "ic_launcher_round.png")
         print(f"  mipmap-{density}/ic_launcher.png + ic_launcher_round.png（{size}px）")
 
-    # 自适应图标前景：432 画布整幅铺满新图标
+    # 自适应图标前景：源图缩到 75% 居中，主体进安全圆
     fg_dir = RES_DIR / "drawable-nodpi"
     fg_dir.mkdir(parents=True, exist_ok=True)
     fg = Image.new("RGBA", (FOREGROUND_SIZE, FOREGROUND_SIZE), (30, 58, 138, 255))
