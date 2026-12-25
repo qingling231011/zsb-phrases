@@ -5,7 +5,7 @@
   "apkVersionCode": 5,
   "apkVersionName": "1.3",
   "changelogUrl": "https://raw.githubusercontent.com/qingling231011/zsb-phrases/main/CHANGELOG.md",
-  "releaseNotes": "v1.0：新建专升本短语背诵，照专升本700词网页一模一样，1485个短语分30天、每天49–50个，音标逐词拼读附上，离线语音包 v1（美英双音）已备好。",
+  "releaseNotes": "v1.4：同步专升本700词 v3.06——学习情况总评改图文结合（进度环/对比条/行动卡/指标块），选短语库改暂存确认（点「开始使用这个短语库」才应用，点空白关闭=取消）；700词 v3.07 手机不显示快捷键提示短语版 v1.1 已有，v3.08/v3.09 为700词图标/APK不抄。网页热更新，APK 保持 v1.3，语音包不变。",
   "voicePack": {
     "sha256": "5a3f56603e35fda84adfe1d42231548f6efcf4980ae815bb84131e6106f7c7cf",
     "size": 91182821,
@@ -13,6 +13,6 @@
     "version": "1"
   },
   "webDownloadUrl": "https://raw.githubusercontent.com/qingling231011/zsb-phrases/main/index.html",
-  "webSha256": "1d97510928b1874f073bc4f1b6e2b81665a3318ccc0fb130336d298954208fe1",
-  "webVersion": "1.3"
+  "webSha256": "d1f82bea9f1b429b3e6d590bebdc9b4d09689c5ffcf299e413f898541e914d78",
+  "webVersion": "1.4"
 }
